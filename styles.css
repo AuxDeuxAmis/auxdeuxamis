@@ -873,3 +873,103 @@ body.no-scroll{ overflow:hidden; }
   .ada-newmenu-choice { transition: none; }
   .ada-newmenu-choice:hover { transform: none; }
 }
+
+/* =========================================================
+   BARRE D'ANNONCE (promobar) - injectée par main.js
+   Réutilisable pour chaque événement : seuls les textes et
+   les dates changent dans main.js
+   ========================================================= */
+:root { --ada-promobar-h: 40px; }
+
+body.ada-has-promobar { padding-top: var(--ada-promobar-h); }
+
+.ada-promobar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--ada-promobar-h);
+  padding: 0 2.75rem;
+  background: var(--color-dark);
+  color: var(--color-white);
+  font-family: 'Source Sans Pro', sans-serif;
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.ada-promobar-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.ada-promobar-link > .fa-gifts { color: var(--color-secondary); }
+
+.ada-promobar-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ada-promobar-text strong { color: var(--color-secondary); font-weight: 700; }
+
+.ada-promobar-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 50px;
+  background: var(--color-secondary);
+  color: var(--color-dark);
+  font-weight: 700;
+  font-size: 0.85rem;
+  transition: background-color 0.2s ease;
+}
+
+.ada-promobar-cta i { font-size: 0.75rem; transition: transform 0.2s ease; }
+
+.ada-promobar-link:hover .ada-promobar-cta { background: #E5B21A; }
+.ada-promobar-link:hover .ada-promobar-cta i { transform: translateX(3px); }
+
+.ada-promobar-close {
+  position: absolute;
+  top: 50%;
+  right: 0.75rem;
+  width: 28px;
+  height: 28px;
+  margin-top: -14px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.2s ease, background-color 0.2s ease;
+}
+
+.ada-promobar-close::before,
+.ada-promobar-close::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  height: 1.5px;
+  background: var(--color-white);
+}
+.ada-promobar-close::before { transform: translate(-50%, -50%) rotate(45deg); }
+.ada-promobar-close::after  { transform: translate(-50%, -50%) rotate(-45deg); }
+
+.ada-promobar-close:hover { opacity: 1; background: rgba(255, 255, 255, 0.1); }
+.ada-promobar-close:focus-visible,
+.ada-promobar-link:focus-visible { outline: 2px solid var(--color-secondary); outline-offset: 2px; }
+
+@media (max-width: 640px) {
+  :root { --ada-promobar-h: 36px; }
+  .ada-promobar { padding: 0 2.5rem 0 0.75rem; font-size: 0.875rem; }
+  .ada-promobar-long { display: none; }
+  .ada-promobar-cta { padding: 0.25rem 0.65rem; font-size: 0.8rem; }
+}

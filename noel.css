@@ -1,0 +1,190 @@
+/* =========================================
+   NOËL 2026 - Carte menu une colonne (ADA)
+   Chargé uniquement sur la page Noël, après soir.css
+   ========================================= */
+
+.ada-xmas-menu {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 3rem 2.5rem 2.5rem;
+  background: var(--color-white, #FFFFFF);
+  border: 1px solid rgba(210, 159, 2, 0.35);
+  border-radius: 16px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
+  text-align: center;
+}
+
+/* Double filet doré façon carte imprimée */
+.ada-xmas-menu::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgba(210, 159, 2, 0.2);
+  border-radius: 10px;
+  pointer-events: none;
+}
+
+/* En-tête : titre + prix */
+.ada-xmas-menu__head {
+  margin-bottom: 2.25rem;
+}
+
+.ada-xmas-menu__kicker {
+  margin: 0 0 0.5rem;
+  font-family: 'Tanker', sans-serif;
+  font-size: 2.25rem;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  color: var(--color-dark, #1D1E1B);
+}
+
+.ada-xmas-menu__price {
+  display: inline-block;
+  margin: 0;
+  padding: 0.35rem 1.25rem;
+  font-family: 'Filicudi', sans-serif;
+  font-size: 1.5rem;
+  color: var(--color-white, #FFFFFF);
+  background: var(--color-secondary, #D29F02);
+  border-radius: 50px;
+}
+
+.ada-xmas-menu__price span {
+  font-family: 'Source Sans Pro', sans-serif;
+  font-size: 0.95rem;
+  opacity: 0.9;
+}
+
+/* Étapes du menu */
+.ada-xmas-course {
+  padding: 1.75rem 0;
+}
+
+/* Séparateur losange entre les étapes */
+.ada-xmas-course + .ada-xmas-course::before {
+  content: "";
+  display: block;
+  width: 8px;
+  height: 8px;
+  margin: -1.75rem auto 1.75rem;
+  background: var(--color-secondary, #D29F02);
+  transform: rotate(45deg);
+}
+
+.ada-xmas-course__title {
+  margin: 0 0 1rem;
+  font-family: 'Filicudi', sans-serif;
+  font-size: 0.95rem;
+  font-weight: normal;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-secondary, #D29F02);
+}
+
+.ada-xmas-dish h4 {
+  margin: 0 0 0.25rem;
+  font-family: 'Tanker', sans-serif;
+  font-size: 1.35rem;
+  font-weight: normal;
+  color: var(--color-dark, #1D1E1B);
+}
+
+.ada-xmas-dish p {
+  max-width: 440px;
+  margin: 0 auto;
+  font-family: 'Source Sans Pro', sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: var(--color-primary, #5C6C74);
+}
+
+/* "ou" encadré de filets */
+.ada-xmas-or {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 0.9rem auto;
+  max-width: 180px;
+  font-family: 'Source Sans Pro', sans-serif;
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--color-gray-400, #9CA3AF);
+}
+
+.ada-xmas-or::before,
+.ada-xmas-or::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--color-gray-200, #E5E7EB);
+}
+
+/* Mention réservation en pied de carte */
+.ada-xmas-menu__note {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-gray-200, #E5E7EB);
+  font-family: 'Source Sans Pro', sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--color-gray-500, #6B7280);
+}
+
+/* Boutons sous la carte */
+.ada-xmas-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.ada-xmas-btn-call {
+  background: var(--color-secondary, #D29F02);
+}
+
+.ada-xmas-btn-call:hover {
+  background: #B88B02;
+  box-shadow: 0 10px 25px rgba(210, 159, 2, 0.3);
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .ada-xmas-menu {
+    padding: 2.25rem 1.25rem 1.75rem;
+    border-radius: 12px;
+  }
+
+  .ada-xmas-menu::before {
+    inset: 6px;
+  }
+
+  .ada-xmas-menu__kicker {
+    font-size: 1.85rem;
+  }
+
+  .ada-xmas-menu__price {
+    font-size: 1.25rem;
+  }
+
+  .ada-xmas-dish h4 {
+    font-size: 1.2rem;
+  }
+
+  .ada-xmas-dish p {
+    font-size: 1rem;
+  }
+
+  .ada-xmas-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ada-xmas-actions .btn-menu-pdf {
+    justify-content: center;
+  }
+}

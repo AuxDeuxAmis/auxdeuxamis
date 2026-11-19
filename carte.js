@@ -17,3 +17,18 @@ document.addEventListener('DOMContentLoaded', function() {
     }, 100);
   });
 });
+
+// =====================================================
+// Boutons événementiels datés (ex : Menu de Noël)
+// <a ... data-ada-until="2026-12-24"> : masqué automatiquement
+// après la date indiquée (incluse), heure locale du navigateur
+// =====================================================
+document.addEventListener('DOMContentLoaded', function() {
+  const now = new Date();
+  document.querySelectorAll('[data-ada-until]').forEach(function(el) {
+    const parts = (el.getAttribute('data-ada-until') || '').split('-').map(Number);
+    if (parts.length !== 3 || parts.some(function(n) { return !Number.isFinite(n); })) return;
+    const until = new Date(parts[0], parts[1] - 1, parts[2], 23, 59, 59);
+    if (now > until) el.remove();
+  });
+});

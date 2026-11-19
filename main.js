@@ -333,3 +333,62 @@ document.addEventListener('DOMContentLoaded', function() {
 
   init();
 });
+
+// =====================================================
+// BARRE D'ANNONCE - Menu de Noël 2026 (ADA)
+// - Bandeau fin injecté en haut du header fixe, sur toutes les pages
+// - Affichage du START au END inclus, puis disparaît tout seul
+// - Non affiché sur la page Noël elle-même (EXCLUDED_PATHS)
+// - Croix de fermeture => masqué jusqu'à END (localStorage)
+// =====================================================
+
+document.addEventListener('DOMContentLoaded', function() {
+  const STORAGE_KEY = 'ada_promobar_noel_2026_dismissed_until';
+  const NOEL_URL = '/restaurant-lattes/noel';
+
+  // Fenêtre d'affichage (heure locale du navigateur)
+  const START = new Date(2026, 10, 19, 0, 0, 0);   // 19/11/2026 00:00
+  const END   = new Date(2026, 11, 24, 23, 59, 59); // 24/12/2026 23:59:59
+
+  const EXCLUDED_PATHS = [NOEL_URL];
+
+  const header = document.querySelector('.site-header');
+  if (!header) return;
+
+  const d = new Date();
+  if (d < START || d > END) return;
+
+  const path = window.location.pathname.replace(/\/+$/, '') || '/';
+  if (EXCLUDED_PATHS.indexOf(path) !== -1) return;
+
+  try {
+    const until = Number(localStorage.getItem(STORAGE_KEY));
+    if (Number.isFinite(until) && until > 0 && d.getTime() < until) return;
+  } catch (e) {
+    // storage bloqué : on affiche quand même
+  }
+
+  const bar = document.createElement('div');
+  bar.className = 'ada-promobar';
+  bar.setAttribute('role', 'region');
+  bar.setAttribute('aria-label', 'Annonce menu de Noël');
+  bar.innerHTML = `
+    <a class="ada-promobar-link" href="${NOEL_URL}">
+      <i class="fas fa-gifts" aria-hidden="true"></i>
+      <span class="ada-promobar-text">
+        <strong>Menu de Noël à 36,90€</strong><span class="ada-promobar-long"> le midi, sur réservation</span>
+      </span>
+      <span class="ada-promobar-cta">Découvrir<i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+    </a>
+    <button class="ada-promobar-close" type="button" aria-label="Fermer l'annonce"></button>
+  `;
+
+  header.insertBefore(bar, header.firstChild);
+  document.body.classList.add('ada-has-promobar');
+
+  bar.querySelector('.ada-promobar-close').addEventListener('click', function() {
+    try { localStorage.setItem(STORAGE_KEY, String(END.getTime())); } catch (e) {}
+    bar.remove();
+    document.body.classList.remove('ada-has-promobar');
+  });
+});
