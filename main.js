@@ -156,24 +156,33 @@ if (trigger && panel) {
 // =====================================================
 // POPUP - Fermetures de fin d'année (ADA) - Décembre 2026 / Janvier 2027
 // - Réutilise les classes .ada-closure-* (styles.css)
-// - Affichage du 14/12/2026 au 10/01/2027 inclus
+// - Affichage uniquement les jours de fermeture :
+//   du 24/12 au 26/12/2026, puis du 31/12/2026 au 10/01/2027
+// - Pendant la 2e fermeture, le bloc Noël (passé) n'est plus affiché
 // - Fermeture (croix, Échap, clic hors popup) ou clic CTA
-//   => plus de réaffichage jusqu'au 11/01/2027 (localStorage)
+//   => plus de réaffichage jusqu'à la fin de la fermeture en cours
+//   (la popup revient donc une fois le 31/12)
 // =====================================================
 
 document.addEventListener('DOMContentLoaded', function() {
   const STORAGE_KEY = 'ada_closure_2026_fetes_dismissed_until';
   const SHOW_DELAY_MS = 1200;
 
-  // Fenêtre d'affichage (heure locale du navigateur)
-  const START = new Date(2026, 11, 14, 0, 0, 0);  // 14/12/2026 00:00
-  const END   = new Date(2027, 0, 10, 23, 59, 59); // 10/01/2027 23:59:59
-
-  // Après fermeture, plus de réaffichage jusqu'à la réouverture
-  const DISMISS_UNTIL = new Date(2027, 0, 11, 0, 0, 0); // 11/01/2027 00:00
+  // Fenêtres d'affichage = jours de fermeture (heure locale du navigateur)
+  const WINDOWS = [
+    { start: new Date(2026, 11, 24, 0, 0, 0), end: new Date(2026, 11, 26, 23, 59, 59) }, // Noël
+    { start: new Date(2026, 11, 31, 0, 0, 0), end: new Date(2027, 0, 10, 23, 59, 59) }   // Nouvel An
+  ];
+  const NOEL_END = WINDOWS[0].end;
 
   function now(){ return new Date(); }
-  function isInWindow(d){ return d >= START && d <= END; }
+  function currentWindow(d){
+    for (let i = 0; i < WINDOWS.length; i++){
+      if (d >= WINDOWS[i].start && d <= WINDOWS[i].end) return WINDOWS[i];
+    }
+    return null;
+  }
+  function isInWindow(d){ return currentWindow(d) !== null; }
 
   function getDismissedUntil(){
     try{
@@ -223,6 +232,8 @@ document.addEventListener('DOMContentLoaded', function() {
     overlay.setAttribute('aria-modal', 'true');
     overlay.setAttribute('aria-labelledby', 'ada-closure-title');
 
+    const showNoel = now() <= NOEL_END;
+
     overlay.innerHTML = `
       <div class="ada-closure-modal" role="document">
         <div class="ada-closure-header">
@@ -233,12 +244,13 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
 
         <div class="ada-closure-body">
+          ${showNoel ? `
           <div class="ada-closure-block">
             <div class="ada-closure-block-title">Noël</div>
             <div class="ada-closure-block-text">
               Fermé le <strong>jeudi 24</strong>, le <strong>vendredi 25</strong> et le <strong>samedi 26 décembre</strong>.
             </div>
-          </div>
+          </div>` : ''}
           <div class="ada-closure-block">
             <div class="ada-closure-block-title">Nouvel An</div>
             <div class="ada-closure-block-text">
@@ -275,8 +287,13 @@ document.addEventListener('DOMContentLoaded', function() {
       if(e.key === 'Escape') dismiss();
     }
 
+    function dismissUntil(){
+      const w = currentWindow(now());
+      return w ? w.end : new Date();
+    }
+
     function dismiss(){
-      setDismissedUntil(DISMISS_UNTIL);
+      setDismissedUntil(dismissUntil());
       document.removeEventListener('keydown', onKey);
       closePopup(overlay);
     }
@@ -290,7 +307,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // Clic sur un CTA : on mémorise, puis la navigation suit son cours
     overlay.querySelectorAll('[data-ada-closure-cta]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        setDismissedUntil(DISMISS_UNTIL);
+        setDismissedUntil(dismissUntil());
         document.removeEventListener('keydown', onKey);
         unlockScroll();
       });
