@@ -154,38 +154,26 @@ if (trigger && panel) {
 });
 
 // =====================================================
-// POPUP - Nouvelles cartes midi & soir (ADA) - Automne 2026
-// - Réutilise les classes .ada-closure-* et .ada-newmenu-* (styles.css)
-// - Affichage du 06/10/2026 au 31/10/2026 inclus
-// - Non affichée sur les pages de EXCLUDED_PATHS
+// POPUP - Fermetures de fin d'année (ADA) - Décembre 2026 / Janvier 2027
+// - Réutilise les classes .ada-closure-* (styles.css)
+// - Affichage du 14/12/2026 au 10/01/2027 inclus
 // - Fermeture (croix, Échap, clic hors popup) ou clic CTA
-//   => plus de réaffichage jusqu'au 01/11/2026 (localStorage)
+//   => plus de réaffichage jusqu'au 11/01/2027 (localStorage)
 // =====================================================
 
 document.addEventListener('DOMContentLoaded', function() {
-  // Nouvelle clé : les visiteurs qui avaient fermé la popup "midi"
-  // verront quand même celle-ci une fois
-  const STORAGE_KEY = 'ada_newmenus_2026_automne_midi_soir_dismissed_until';
+  const STORAGE_KEY = 'ada_closure_2026_fetes_dismissed_until';
   const SHOW_DELAY_MS = 1200;
 
   // Fenêtre d'affichage (heure locale du navigateur)
-  // du 06/10/2026 00:00 au 31/10/2026 23:59:59 (inclus)
-  const START = new Date(2026, 9, 6, 0, 0, 0);
-  const END   = new Date(2026, 9, 31, 23, 59, 59);
+  const START = new Date(2026, 11, 14, 0, 0, 0);  // 14/12/2026 00:00
+  const END   = new Date(2027, 0, 10, 23, 59, 59); // 10/01/2027 23:59:59
 
-  // Après fermeture, plus de réaffichage jusqu'au 01/11/2026 00:00
-  const DISMISS_UNTIL = new Date(2026, 10, 1, 0, 0, 0);
-
-  // Pages où la popup ne s'affiche pas (le visiteur est déjà sur une carte)
-  const EXCLUDED_PATHS = ['/restaurant-lattes', '/bar-lattes/tapas'];
+  // Après fermeture, plus de réaffichage jusqu'à la réouverture
+  const DISMISS_UNTIL = new Date(2027, 0, 11, 0, 0, 0); // 11/01/2027 00:00
 
   function now(){ return new Date(); }
   function isInWindow(d){ return d >= START && d <= END; }
-
-  function isExcludedPage(){
-    const path = window.location.pathname.replace(/\/+$/, '') || '/';
-    return EXCLUDED_PATHS.indexOf(path) !== -1;
-  }
 
   function getDismissedUntil(){
     try{
@@ -209,7 +197,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
   function lockScroll(){
     const y = window.scrollY || document.documentElement.scrollTop;
-    document.body.dataset.adaNewmenuScrollY = String(y);
+    document.body.dataset.adaClosureScrollY = String(y);
     document.body.style.position = 'fixed';
     document.body.style.top = `-${y}px`;
     document.body.style.left = '0';
@@ -218,47 +206,50 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   function unlockScroll(){
-    const y = parseInt(document.body.dataset.adaNewmenuScrollY || '0', 10) || 0;
+    const y = parseInt(document.body.dataset.adaClosureScrollY || '0', 10) || 0;
     document.body.style.position = '';
     document.body.style.top = '';
     document.body.style.left = '';
     document.body.style.right = '';
     document.body.style.width = '';
-    delete document.body.dataset.adaNewmenuScrollY;
+    delete document.body.dataset.adaClosureScrollY;
     window.scrollTo(0, y);
   }
 
-   function buildPopup(){
+  function buildPopup(){
     const overlay = document.createElement('div');
-    overlay.className = 'ada-closure-overlay ada-newmenu-overlay';
+    overlay.className = 'ada-closure-overlay';
     overlay.setAttribute('role', 'dialog');
     overlay.setAttribute('aria-modal', 'true');
-    overlay.setAttribute('aria-labelledby', 'ada-newmenu-title');
+    overlay.setAttribute('aria-labelledby', 'ada-closure-title');
 
-  overlay.innerHTML = `
-      <div class="ada-closure-modal ada-newmenu-modal" role="document">
-        <div class="ada-closure-header ada-newmenu-header">
+    overlay.innerHTML = `
+      <div class="ada-closure-modal" role="document">
+        <div class="ada-closure-header">
           <button class="ada-closure-close" type="button" aria-label="Fermer"></button>
-          <div class="ada-closure-badge">
-            <svg class="ada-newmenu-leaf" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <path d="M5 21c0-9 5-15 16-17-1 11-7 16-16 17zm0 0c3-4 6-7 10-10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            Nouveau
-          </div>
-          <div class="ada-closure-title" id="ada-newmenu-title">Les cartes d'automne sont arrivées !</div>
+          <div class="ada-closure-badge">Fermetures de fin d'année</div>
+          <div class="ada-closure-title" id="ada-closure-title">La brasserie fait une pause pour les fêtes</div>
+          <div class="ada-closure-subtitle">Réouverture le lundi 11 janvier, avec la nouvelle carte du midi.</div>
         </div>
 
-        <div class="ada-newmenu-choices">
-          <a class="ada-newmenu-choice ada-newmenu-choice--midi" href="/restaurant-lattes#carte" data-ada-newmenu-cta>
-            <span class="ada-newmenu-choice-when">Le midi</span>
-            <span class="ada-newmenu-choice-what">Cette saison, la star de la carte du midi, c'est le Champignon ! Par le Chef Olivier.</span>
-            <span class="ada-newmenu-choice-cta">Voir la carte</span>
-          </a>
-          <a class="ada-newmenu-choice ada-newmenu-choice--soir" href="/bar-lattes/tapas#carte" data-ada-newmenu-cta>
-            <span class="ada-newmenu-choice-when">Le soir</span>
-            <span class="ada-newmenu-choice-what">15 nouvelles créations tapas qui sentent bon l'automne ! Par le Chef Julio.</span>
-            <span class="ada-newmenu-choice-cta">Voir la carte</span>
-          </a>
+        <div class="ada-closure-body">
+          <div class="ada-closure-block">
+            <div class="ada-closure-block-title">Noël</div>
+            <div class="ada-closure-block-text">
+              Fermé le <strong>jeudi 24</strong>, le <strong>vendredi 25</strong> et le <strong>samedi 26 décembre</strong>.
+            </div>
+          </div>
+          <div class="ada-closure-block">
+            <div class="ada-closure-block-title">Nouvel An</div>
+            <div class="ada-closure-block-text">
+              Fermé du <strong>jeudi 31 décembre</strong> au <strong>samedi 9 janvier</strong> inclus.
+            </div>
+          </div>
+        </div>
+
+        <div class="ada-closure-actions">
+          <a class="ada-closure-btn ada-closure-btn-primary" href="/reservation" data-ada-closure-cta>Réserver une table</a>
+          <a class="ada-closure-btn ada-closure-btn-secondary" href="/agenda" data-ada-closure-cta>Voir l'agenda</a>
         </div>
       </div>
     `;
@@ -297,7 +288,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     // Clic sur un CTA : on mémorise, puis la navigation suit son cours
-    overlay.querySelectorAll('[data-ada-newmenu-cta]').forEach((btn) => {
+    overlay.querySelectorAll('[data-ada-closure-cta]').forEach((btn) => {
       btn.addEventListener('click', () => {
         setDismissedUntil(DISMISS_UNTIL);
         document.removeEventListener('keydown', onKey);
@@ -310,13 +301,11 @@ document.addEventListener('DOMContentLoaded', function() {
       if(e.target === overlay) dismiss();
     });
 
-    // ESC
     document.addEventListener('keydown', onKey);
   }
 
   function init(){
     const d = now();
-    if(isExcludedPage()) return;
     if(!isInWindow(d)) return;
 
     const dismissedUntil = getDismissedUntil();

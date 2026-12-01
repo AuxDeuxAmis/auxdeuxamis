@@ -575,6 +575,10 @@ body.no-scroll{ overflow:hidden; }
 .ada-closure-btn-secondary{
   background: rgba(92,108,116,0.10);
   color: var(--color-primary);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .ada-closure-btn-secondary:hover{
@@ -592,6 +596,7 @@ body.no-scroll{ overflow:hidden; }
 @media (max-width: 420px){
   .ada-closure-title{ font-size: 34px; }
   .ada-closure-actions{ flex-direction: column; }
+  .ada-closure-btn{ flex: none; min-height: 46px; }
 }
 
 /* =========================================================
