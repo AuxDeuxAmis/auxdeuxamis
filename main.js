@@ -157,7 +157,7 @@ if (trigger && panel) {
 // POPUP - Fermetures de fin d'année (ADA) - Décembre 2026 / Janvier 2027
 // - Réutilise les classes .ada-closure-* (styles.css)
 // - Affichage uniquement les jours de fermeture :
-//   du 24/12 au 26/12/2026, puis du 31/12/2026 au 10/01/2027
+//   du 23/12 au 26/12/2026, puis du 31/12/2026 au 10/01/2027
 // - Pendant la 2e fermeture, le bloc Noël (passé) n'est plus affiché
 // - Fermeture (croix, Échap, clic hors popup) ou clic CTA
 //   => plus de réaffichage jusqu'à la fin de la fermeture en cours
@@ -170,7 +170,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
   // Fenêtres d'affichage = jours de fermeture (heure locale du navigateur)
   const WINDOWS = [
-    { start: new Date(2026, 11, 24, 0, 0, 0), end: new Date(2026, 11, 26, 23, 59, 59) }, // Noël
+    { start: new Date(2026, 11, 23, 0, 0, 0), end: new Date(2026, 11, 26, 23, 59, 59) }, // Noël
     { start: new Date(2026, 11, 31, 0, 0, 0), end: new Date(2027, 0, 10, 23, 59, 59) }   // Nouvel An
   ];
   const NOEL_END = WINDOWS[0].end;
@@ -248,7 +248,7 @@ document.addEventListener('DOMContentLoaded', function() {
           <div class="ada-closure-block">
             <div class="ada-closure-block-title">Noël</div>
             <div class="ada-closure-block-text">
-              Fermé le <strong>jeudi 24</strong>, le <strong>vendredi 25</strong> et le <strong>samedi 26 décembre</strong>.
+              Fermé du <strong>mercredi 23</strong> au <strong>samedi 26 décembre</strong> inclus.
             </div>
           </div>` : ''}
           <div class="ada-closure-block">
@@ -354,7 +354,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
   // Fenêtre d'affichage (heure locale du navigateur)
   const START = new Date(2026, 10, 19, 0, 0, 0);   // 19/11/2026 00:00
-  const END   = new Date(2026, 11, 24, 23, 59, 59); // 24/12/2026 23:59:59
+  const END   = new Date(2026, 11, 22, 23, 59, 59); // 22/12/2026 23:59:59 (dernier service avant la fermeture de Noël)
 
   const EXCLUDED_PATHS = [NOEL_URL];
 
